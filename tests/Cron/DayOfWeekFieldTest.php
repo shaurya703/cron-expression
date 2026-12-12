@@ -94,6 +94,13 @@ class DayOfWeekFieldTest extends TestCase
         $this->assertTrue($f->isSatisfiedBy(new DateTime('2011-09-04 00:00:00'), '0-2', false));
         $this->assertTrue($f->isSatisfiedBy(new DateTime('2011-09-04 00:00:00'), '6-0', false));
 
+        // Single-day ranges only match that day (Sunday here, written as 0 or 7)
+        foreach (['0-0', '7-7'] as $value) {
+            $this->assertTrue($f->isSatisfiedBy(new DateTime('2011-09-04 00:00:00'), $value, false));
+            $this->assertFalse($f->isSatisfiedBy(new DateTime('2011-09-05 00:00:00'), $value, false));
+            $this->assertFalse($f->isSatisfiedBy(new DateTime('2011-09-10 00:00:00'), $value, false));
+        }
+
         $this->assertTrue($f->isSatisfiedBy(new DateTime('2014-04-20 00:00:00'), 'SUN', false));
         $this->assertTrue($f->isSatisfiedBy(new DateTime('2014-04-20 00:00:00'), 'SUN#3', false));
         $this->assertTrue($f->isSatisfiedBy(new DateTime('2014-04-20 00:00:00'), '0#3', false));

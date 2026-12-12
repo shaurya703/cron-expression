@@ -127,7 +127,10 @@ class DayOfWeekField extends AbstractField
         // Handle day of the week values
         if (false !== strpos($value, '-')) {
             $parts = explode('-', $value);
-            if ('7' === $parts[0]) {
+            if ($parts[0] === $parts[1]) {
+                // A single-day range such as "0-0" or "7-7" must not be widened to "0-7"
+                $parts = [$parts[0]];
+            } elseif ('7' === $parts[0]) {
                 $parts[0] = 0;
             } elseif ('0' === $parts[1]) {
                 $parts[1] = 7;
